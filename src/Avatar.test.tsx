@@ -72,7 +72,9 @@ describe('sizedAvatarUrl', () => {
 
   it('leaves other hosts, a set size and garbage alone', () => {
     expect(sizedAvatarUrl('https://x.test/a.png')).toBe('https://x.test/a.png')
-    expect(sizedAvatarUrl('https://avatars.githubusercontent.com/u/1?s=40')).toBe('https://avatars.githubusercontent.com/u/1?s=40')
+    expect(sizedAvatarUrl('https://avatars.githubusercontent.com/u/1?s=40')).toBe(
+      'https://avatars.githubusercontent.com/u/1?s=40',
+    )
     expect(sizedAvatarUrl('not a url')).toBe('not a url')
   })
 })
