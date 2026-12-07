@@ -3,6 +3,12 @@
 The version of a release is its git tag (`vX.Y.Z`, see Publish in the README); `package.json` keeps the placeholder `0.0.0`.
 Earlier releases: `git tag -l` and the history.
 
+## [0.3.3]
+
+### Changed
+
+- `Avatar` asks GitHub for a picture sized to the tile (`s` = 2 x size, exported helper `sizedAvatarUrl`) instead of the full-size one, shows the letter tile while the picture loads, and retries a failed load once before keeping the tile (a transient error no longer needs a page refresh).
+
 ## [0.3.2]
 
 ### Changed
