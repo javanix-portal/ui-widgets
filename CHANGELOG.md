@@ -3,6 +3,14 @@
 The version of a release is its git tag (`vX.Y.Z`, see Publish in the README); `package.json` keeps the placeholder `0.0.0`.
 Earlier releases: `git tag -l` and the history.
 
+## [0.3.4]
+
+### Added
+
+- Sign-in screen pieces the apps had each copied: `SessionEndedNotice` (an alert that the session has ended, shown only after `markSessionEnded()` was called for someone who was signed in; `useSessionEnded`, `resetSessionEnded` for tests), `SignInLink` (the link that starts the sign-in, the app styles it with its own `className`), the constant `SIGN_IN_PATH` (`/oauth2/authorization/idp`) and `safeRedirect(url)` (follows an end-session address only when it is http(s) or a path of this origin, else `/`).
+- Labels `signIn` and `sessionEnded` in the English, Russian and Ukrainian catalogues.
+- None of these makes a network call; what asks the server (`/me`, logout) stays in the apps.
+
 ## [0.3.3]
 
 ### Changed

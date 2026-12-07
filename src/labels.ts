@@ -28,6 +28,10 @@ export interface Labels {
   deleteAccountConfirm: string
   /** Shown when a request failed and the app gave no text of its own. */
   genericError: string
+  /** The sign-in link's default text. */
+  signIn: string
+  /** The sign-in screen's notice after a session ended. */
+  sessionEnded: string
 }
 
 export type LabelLocale = 'en' | 'ru' | 'uk'
@@ -54,6 +58,8 @@ export const defaultLabels: Labels = {
   deleteAccountTitle: 'Delete account?',
   deleteAccountConfirm: 'Delete account',
   genericError: 'Something went wrong. Try again.',
+  signIn: 'Sign in',
+  sessionEnded: 'Your session has ended. Please sign in again.',
 }
 
 /** Ready-made catalogues for the locales the sibling apps ship (same wording as their own settings screens). */
@@ -81,6 +87,8 @@ export const labelsByLocale: Record<LabelLocale, Labels> = {
     deleteAccountTitle: 'Удалить аккаунт?',
     deleteAccountConfirm: 'Удалить аккаунт',
     genericError: 'Что-то пошло не так. Попробуйте ещё раз.',
+    signIn: 'Войти',
+    sessionEnded: 'Сеанс завершён. Войдите снова.',
   },
   uk: {
     skipToContent: 'Перейти до вмісту',
@@ -104,6 +112,8 @@ export const labelsByLocale: Record<LabelLocale, Labels> = {
     deleteAccountTitle: 'Видалити акаунт?',
     deleteAccountConfirm: 'Видалити акаунт',
     genericError: 'Щось пішло не так. Спробуйте ще раз.',
+    signIn: 'Увійти',
+    sessionEnded: 'Сеанс завершено. Увійдіть знову.',
   },
 }
 
