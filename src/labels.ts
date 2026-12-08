@@ -32,6 +32,19 @@ export interface Labels {
   signIn: string
   /** The sign-in screen's notice after a session ended. */
   sessionEnded: string
+  /** Heading of the About group. */
+  aboutTitle: string
+  /** Row label for the app version. */
+  aboutVersion: string
+  aboutServerVersion: string
+  aboutLicence: string
+  aboutSource: string
+  /** Server version row while it loads. */
+  loading: string
+  /** Server version row when the request failed. */
+  unavailable: string
+  /** Appended (for assistive tech) to the name of a link that opens a new tab. */
+  opensInNewTab: string
 }
 
 export type LabelLocale = 'en' | 'ru' | 'uk'
@@ -60,6 +73,14 @@ export const defaultLabels: Labels = {
   genericError: 'Something went wrong. Try again.',
   signIn: 'Sign in',
   sessionEnded: 'Your session has ended. Please sign in again.',
+  aboutTitle: 'About',
+  aboutVersion: 'Version',
+  aboutServerVersion: 'Server version',
+  aboutLicence: 'Licence',
+  aboutSource: 'Source code',
+  loading: 'Loading…',
+  unavailable: 'Unavailable',
+  opensInNewTab: 'opens in a new tab',
 }
 
 /** Ready-made catalogues for the locales the sibling apps ship (same wording as their own settings screens). */
@@ -89,6 +110,14 @@ export const labelsByLocale: Record<LabelLocale, Labels> = {
     genericError: 'Что-то пошло не так. Попробуйте ещё раз.',
     signIn: 'Войти',
     sessionEnded: 'Сеанс завершён. Войдите снова.',
+    aboutTitle: 'О приложении',
+    aboutVersion: 'Версия',
+    aboutServerVersion: 'Версия сервера',
+    aboutLicence: 'Лицензия',
+    aboutSource: 'Исходный код',
+    loading: 'Загрузка…',
+    unavailable: 'Недоступно',
+    opensInNewTab: 'открывается в новой вкладке',
   },
   uk: {
     skipToContent: 'Перейти до вмісту',
@@ -114,6 +143,14 @@ export const labelsByLocale: Record<LabelLocale, Labels> = {
     genericError: 'Щось пішло не так. Спробуйте ще раз.',
     signIn: 'Увійти',
     sessionEnded: 'Сеанс завершено. Увійдіть знову.',
+    aboutTitle: 'Про застосунок',
+    aboutVersion: 'Версія',
+    aboutServerVersion: 'Версія сервера',
+    aboutLicence: 'Ліцензія',
+    aboutSource: 'Вихідний код',
+    loading: 'Завантаження…',
+    unavailable: 'Недоступно',
+    opensInNewTab: 'відкривається в новій вкладці',
   },
 }
 

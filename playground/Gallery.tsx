@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import {
+  AboutGroup,
   AccountDataSection,
   AppHeader,
   Avatar,
@@ -12,8 +13,14 @@ import {
   LanguageSelect,
   ProfileMenu,
   SelectRow,
+  SettingsAction,
+  SettingsGroup,
+  SettingsLayout,
+  SettingsMessage,
   SettingsPanel,
+  SettingsRow,
   SideNav,
+  SignOutRow,
   labelsByLocale,
   type LabelLocale,
 } from '../src'
@@ -28,6 +35,11 @@ const names = [
   'LanguageSelect',
   'SelectRow',
   'SettingsPanel',
+  'SettingsLayout',
+  'SettingsGroup',
+  'SettingsRow',
+  'AboutGroup',
+  'SignOutRow',
   'Dialog',
   'ConfirmDialog',
   'Avatar',
@@ -219,13 +231,13 @@ function CsrfDemo() {
 function Zone({ disabled }: { disabled?: boolean }) {
   const [value, setValue] = useState('utc')
   return (
-    <div style={{ background: 'var(--pw-surface)', borderRadius: 'var(--pw-radius)' }}>
+    <SettingsGroup>
       <SelectRow label="Timezone" value={value} onChange={setValue} disabled={disabled}>
         <option value="utc">UTC</option>
         <option value="kyiv">Europe/Kyiv</option>
         <option value="ny">America/New_York</option>
       </SelectRow>
-    </div>
+    </SettingsGroup>
   )
 }
 
@@ -566,6 +578,135 @@ export function Gallery() {
             </SettingsPanel>
           </Demo>
         </Section>
+        <Section
+          name="SettingsLayout"
+          summary="The page chrome of a settings screen: one column (max 36rem, centred), the h1 and the spacing between groups. Every app uses it, so the Settings pages look alike."
+          props={[
+            ['title', 'the h1 text'],
+            ['back', 'optional node above the title (a Back link where the page has no navigation of its own)'],
+            ['children', 'SettingsGroup blocks'],
+          ]}
+        >
+          <Demo title="A whole settings page">
+            <SettingsLayout title={labels.settings}>
+              <SettingsGroup title="Region">
+                <Zone />
+                <SettingsAction onClick={() => {}}>Use this device&apos;s timezone (Europe/Kyiv)</SettingsAction>
+              </SettingsGroup>
+              <AboutGroup
+                appName="Demo"
+                version="1.2.3"
+                serverVersion="1.2.3 (abc1234)"
+                licence="AGPL-3.0-or-later"
+                sourceUrl="https://github.com/javanix-portal/ui-widgets"
+                labels={labels}
+              />
+              <AccountDemo labels={labels} />
+              <SignOutRow onSignOut={() => {}} labels={labels} />
+            </SettingsLayout>
+          </Demo>
+        </Section>
+
+        <Section
+          name="SettingsGroup"
+          summary="A grouped-list section: a small uppercase heading above a rounded surface; the children (SelectRow, SettingsRow, SettingsAction, SettingsMessage, or any element) get 0.5px separators."
+          props={[
+            ['title', 'the heading (omit for a heading-less group)'],
+            ['children', 'the rows'],
+            ['className', 'extra class'],
+          ]}
+        >
+          <Demo title="Rows and an error line">
+            <SettingsGroup title="Group">
+              <SelectRow label="Language" value="en" onChange={() => {}}>
+                <option value="en">English</option>
+              </SelectRow>
+              <SettingsMessage>Could not save the setting.</SettingsMessage>
+              <SettingsAction tone="danger" onClick={() => {}}>
+                Delete everything
+              </SettingsAction>
+            </SettingsGroup>
+          </Demo>
+        </Section>
+
+        <Section
+          name="SettingsRow"
+          summary="Value row (label left, secondary value right), its link variant (href, optional external icon, new tab) and SettingsAction, the full-width text action; SettingsMessage is the alert line."
+          props={[
+            ['SettingsRow label, value', 'the texts'],
+            [
+              'SettingsRow href, external, hint',
+              'link variant; external opens a new tab with noopener and shows the icon; hint is read by assistive tech',
+            ],
+            ['SettingsAction onClick, tone', 'accent (default, semibold), danger (bold), plain'],
+            ['SettingsAction busy, disabled, note', 'aria-busy and dimmed; note adds a second line and left-aligns'],
+          ]}
+        >
+          <Demo title="Value, link, actions">
+            <SettingsGroup title="Rows">
+              <SettingsRow label="Version" value="Demo 1.2.3" />
+              <SettingsRow
+                label="Source code"
+                value="GitHub"
+                href="https://github.com"
+                external
+                hint="opens in a new tab"
+              />
+              <SettingsAction onClick={() => {}}>Export my data</SettingsAction>
+              <SettingsAction onClick={() => {}} note="Add the app to the home screen">
+                Install
+              </SettingsAction>
+              <SettingsAction onClick={() => {}} disabled busy>
+                Preparing…
+              </SettingsAction>
+              <SettingsAction tone="danger" onClick={() => {}}>
+                Delete account
+              </SettingsAction>
+              <SettingsAction tone="plain" onClick={() => {}}>
+                Sign out
+              </SettingsAction>
+            </SettingsGroup>
+          </Demo>
+        </Section>
+
+        <Section
+          name="AboutGroup"
+          summary="The same About rows in every app: Version, Server version (optional, with loading and unavailable states), Licence, Source code (opens in a new tab)."
+          props={[
+            ['appName, version', '"RWX 1.2.3"; appName is optional'],
+            ['serverVersion, serverState', 'the row shows when either is set; serverState is loading or unavailable'],
+            ['licence, sourceUrl, sourceText', 'rows are hidden when omitted; sourceText defaults to GitHub'],
+            ['children, title, labels', 'extra notice at the end, heading override, en/ru/uk catalogue'],
+          ]}
+        >
+          <Demo title="Server version loading">
+            <AboutGroup version="1.2.3" serverState="loading" licence="AGPL-3.0-or-later" labels={labels} />
+          </Demo>
+          <Demo title="Server unavailable, with a source link">
+            <AboutGroup
+              version="dev"
+              serverState="unavailable"
+              sourceUrl="https://github.com/javanix-portal/ui-widgets"
+              labels={labels}
+            />
+          </Demo>
+        </Section>
+
+        <Section
+          name="SignOutRow"
+          summary="A heading-less group with one Sign out row for the end of a settings page on phones (no header, so no profile menu). It does not look at the viewport: render it only where the header is missing."
+          props={[
+            ['onSignOut', 'called on press'],
+            ['busy, error', 'disables the row; failure text shown as an alert'],
+            ['labels', 'signOut label'],
+          ]}
+        >
+          <Demo title="Idle and failed">
+            <SignOutRow onSignOut={() => {}} labels={labels} />
+            <SignOutRow onSignOut={() => {}} error="Could not sign out. Please try again." labels={labels} />
+          </Demo>
+        </Section>
+
         <Section
           name="Dialog"
           summary="Modal sheet: a bottom sheet on phones, centred from 640px. Rendered into body, the page behind is inert, focus moves in and returns to the opener, Escape calls onClose. No strings of its own."

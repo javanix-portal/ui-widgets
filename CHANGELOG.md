@@ -3,6 +3,20 @@
 The version of a release is its git tag (`vX.Y.Z`, see Publish in the README); `package.json` keeps the placeholder `0.0.0`.
 Earlier releases: `git tag -l` and the history.
 
+## [0.3.5]
+
+### Added
+
+- Grouped settings components, so the Settings pages of the apps look and behave the same: `SettingsLayout` (page chrome: title, one 36rem column, optional `back`), `SettingsGroup` (heading above a rounded surface with 0.5px separators), `SettingsRow` (value row and link variant with the external-link icon), `SettingsAction` (accent, danger or plain text action row), `SettingsMessage` (alert line), `AboutGroup` (Version, Server version, Licence, Source code) and `SignOutRow` (Sign out for phones).
+- Labels `aboutTitle`, `aboutVersion`, `aboutServerVersion`, `aboutLicence`, `aboutSource`, `loading`, `unavailable`, `opensInNewTab` in the English, Russian and Ukrainian catalogues.
+- Token alias `--pw-danger-bg` (host `--danger-bg`, else a tint of the danger colour).
+
+### Changed
+
+- `AccountDataSection` renders in the grouped style (an accent export row and a bold danger delete row in a `SettingsGroup`) instead of two bordered buttons in a card. Props and behaviour are unchanged; the classes `pw-data*`, `pw-btn--danger-outline` use is gone from it (`pw-btn` and its modifiers stay for dialogs).
+- `SettingsPanel` puts the language row in a `SettingsGroup`.
+- Removed the unused stylesheet classes `pw-card`, `pw-row`, `pw-row-label` and `pw-data*` (apps that styled their own markup with them must use their own classes).
+
 ## [0.3.4]
 
 ### Added

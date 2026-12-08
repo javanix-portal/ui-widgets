@@ -175,3 +175,18 @@ body {
 .g-demo:has(.g-shell--wide) {
   grid-column: 1 / -1;
 }
+
+/* demo-only helpers (were widgets classes before the grouped settings style) */
+.pw-card {
+  padding: 0.75rem;
+  border: 1px solid var(--pw-line);
+  border-radius: var(--pw-radius);
+  background: var(--pw-surface);
+}
+.pw-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}

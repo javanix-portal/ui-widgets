@@ -1,7 +1,8 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import { ConfirmDialog } from './ConfirmDialog'
-import { cx } from './cx'
 import { resolveLabels, type Labels } from './labels'
+import { SettingsGroup } from './SettingsGroup'
+import { SettingsAction, SettingsMessage } from './SettingsRow'
 
 export interface AccountDataSectionProps {
   /** Downloads the user's data. Throw (reject) to show the error; the section ignores a second press while it runs. */
@@ -19,7 +20,7 @@ export interface AccountDataSectionProps {
 }
 
 /**
- * The account data block of a settings screen: export of the user's data and deletion of the account with a
+ * The account data group of a settings screen (grouped-list style: an accent export row, a bold danger delete row): export of the user's data and deletion of the account with a
  * confirmation. The calls, the wording of what is lost and the error texts belong to the app; the widget owns the flow
  * (busy states, one request at a time, the error stays visible, the confirmation is a modal `Dialog`).
  */
@@ -33,7 +34,6 @@ export function AccountDataSection({
   className,
 }: AccountDataSectionProps) {
   const l = resolveLabels(labels)
-  const headingId = useId()
   const [exporting, setExporting] = useState(false)
   const [exportError, setExportError] = useState<string | null>(null)
   const [confirming, setConfirming] = useState(false)
@@ -75,29 +75,14 @@ export function AccountDataSection({
   }
 
   return (
-    <section aria-labelledby={headingId} className={cx('pw', 'pw-data', className)}>
-      <h2 id={headingId} className="pw-data-title">
-        {title ?? l.dataTitle}
-      </h2>
-      <div className="pw-card pw-data-actions">
-        <button
-          type="button"
-          className="pw-btn"
-          aria-busy={exporting}
-          disabled={exporting}
-          onClick={() => void exportData()}
-        >
-          {exporting ? l.exporting : l.exportData}
-        </button>
-        {exportError && (
-          <p role="alert" className="pw-data-error">
-            {exportError}
-          </p>
-        )}
-        <button type="button" className="pw-btn pw-btn--danger-outline" onClick={() => setConfirming(true)}>
-          {l.deleteAccount}
-        </button>
-      </div>
+    <SettingsGroup title={title ?? l.dataTitle} className={className}>
+      <SettingsAction busy={exporting} disabled={exporting} onClick={() => void exportData()}>
+        {exporting ? l.exporting : l.exportData}
+      </SettingsAction>
+      {exportError && <SettingsMessage>{exportError}</SettingsMessage>}
+      <SettingsAction tone="danger" onClick={() => setConfirming(true)}>
+        {l.deleteAccount}
+      </SettingsAction>
       {confirming && (
         <ConfirmDialog
           title={l.deleteAccountTitle}
@@ -110,6 +95,6 @@ export function AccountDataSection({
           onCancel={closeDialog}
         />
       )}
-    </section>
+    </SettingsGroup>
   )
 }

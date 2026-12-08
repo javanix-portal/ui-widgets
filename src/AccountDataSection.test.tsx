@@ -29,6 +29,14 @@ describe('AccountDataSection export', () => {
     expect(screen.getByRole('button', { name: 'Delete account' })).toBeTruthy()
   })
 
+  it('draws export as an accent row and delete as a danger row of one group', () => {
+    renderIt()
+    expect(exportButton().className).toContain('pw-saction--accent')
+    const del = screen.getByRole('button', { name: 'Delete account' })
+    expect(del.className).toContain('pw-saction--danger')
+    expect(screen.getByRole('region', { name: 'Account data' }).contains(del)).toBe(true)
+  })
+
   it('shows a busy button and ignores a second press while the file is being made', async () => {
     const d = deferred()
     const onExport = vi.fn(() => d.promise)

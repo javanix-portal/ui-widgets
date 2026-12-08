@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from 'react'
 import { cx } from './cx'
+import { SettingsGroup } from './SettingsGroup'
 import { LanguageSelect, type LanguageSelectProps } from './LanguageSelect'
 import { resolveLabels, type Labels } from './labels'
 
@@ -24,10 +25,12 @@ export function SettingsPanel({ title, language, children, labels, className }: 
         {title ?? l.settings}
       </h2>
       {language && (
-        <div className="pw-card pw-row">
-          <span className="pw-row-label">{l.language}</span>
-          <LanguageSelect {...language} labels={labels} />
-        </div>
+        <SettingsGroup>
+          <div className="pw-srow">
+            <span className="pw-srow-label">{l.language}</span>
+            <LanguageSelect {...language} labels={labels} />
+          </div>
+        </SettingsGroup>
       )}
       {children}
     </section>
