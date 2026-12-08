@@ -860,8 +860,6 @@ html[data-pw-scroll-locked] {
 
 /* SettingsLayout: the page chrome of a settings screen */
 .pw-spage {
-  max-width: 36rem;
-  margin-inline: auto;
   padding: 0.5rem 1rem 1.5rem;
   color: var(--pw-fg);
 }

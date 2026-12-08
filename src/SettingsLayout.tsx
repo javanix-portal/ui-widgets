@@ -11,7 +11,7 @@ export interface SettingsLayoutProps {
   className?: string
 }
 
-/** The page chrome of a settings screen: one column (max 36rem, centred), the `h1`, the spacing between groups. */
+/** The page chrome of a settings screen: the `h1`, full width of the content area (the app's shell sets the column), the spacing between groups. */
 export function SettingsLayout({ title, back, children, className }: SettingsLayoutProps) {
   return (
     <div className={cx('pw', 'pw-spage', className)}>

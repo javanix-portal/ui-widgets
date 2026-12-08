@@ -3,6 +3,12 @@
 The version of a release is its git tag (`vX.Y.Z`, see Publish in the README); `package.json` keeps the placeholder `0.0.0`.
 Earlier releases: `git tag -l` and the history.
 
+## [0.3.6]
+
+### Changed
+
+- `SettingsLayout` no longer caps the page at 36rem and centres it: the rows take the full width of the content area, as the RWX settings page always did (the apps' own shell decides the column).
+
 ## [0.3.5]
 
 ### Added
