@@ -11,7 +11,16 @@ permissions:
   packages: write
 
 jobs:
+  # the gates of a release tag: version tag, on main, an entry for the version in CHANGELOG.md
+  guard:
+    permissions:
+      contents: read
+    uses: javanix-portal/infrastructure/.github/workflows/release-guard.yml@main
+    with:
+      tag: ${{ github.ref_name }}
+
   publish:
+    needs: [guard]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -30,17 +39,8 @@ jobs:
             echo "::error::package scope '${NAME%%/*}' is not '@${OWNER}': fix the name in package.json"
             exit 1
           fi
-      - name: Only commits of main are released
-        run: |
-          git fetch origin main
-          git merge-base --is-ancestor "${GITHUB_SHA}" origin/main || { echo "::error::tag ${GITHUB_REF_NAME} is not on main"; exit 1; }
       - name: Take the version from the tag
-        run: |
-          if ! echo "${GITHUB_REF_NAME}" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
-            echo "::error::tag ${GITHUB_REF_NAME} is not a semver tag (vX.Y.Z or vX.Y.Z-prerelease)"
-            exit 1
-          fi
-          npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
@@ -55,3 +55,12 @@ jobs:
           npm publish --ignore-scripts --tag "${TAG}"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # the GitHub Release of the tag, with the changelog entry of the version as its text
+  github-release:
+    needs: [publish]
+    permissions:
+      contents: write
+    uses: javanix-portal/infrastructure/.github/workflows/github-release.yml@main
+    with:
+      tag: ${{ github.ref_name }}
