@@ -2,12 +2,12 @@ version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
-    schedule: {interval: weekly}
+    schedule: { interval: weekly }
     groups:
-      actions: {patterns: ['*']}
+      actions: { patterns: ['*'] }
 
   - package-ecosystem: npm
     directory: /
-    schedule: {interval: weekly}
+    schedule: { interval: weekly }
     groups:
-      minor-and-patch: {update-types: [minor, patch]}
+      minor-and-patch: { update-types: [minor, patch] }
