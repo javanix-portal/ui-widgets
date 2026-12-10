@@ -15,7 +15,7 @@ jobs:
   guard:
     permissions:
       contents: read
-    uses: javanix-portal/infrastructure/.github/workflows/release-guard.yml@main
+    uses: javanix-portal/internal-ci/.github/workflows/release-guard.yml@v1
     with:
       tag: ${{ github.ref_name }}
 
@@ -61,6 +61,6 @@ jobs:
     needs: [publish]
     permissions:
       contents: write
-    uses: javanix-portal/infrastructure/.github/workflows/github-release.yml@main
+    uses: javanix-portal/internal-ci/.github/workflows/github-release.yml@v1
     with:
       tag: ${{ github.ref_name }}
