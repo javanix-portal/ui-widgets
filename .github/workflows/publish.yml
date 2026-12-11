@@ -69,8 +69,8 @@ jobs:
     with:
       tag: ${{ github.ref_name }}
 
-  # a pull request in every app that uses the package (internal-ci/config/consumers.json). The GITHUB_TOKEN of this workflow may read this
-  # package, which npm needs to rewrite package-lock.json of the app.
+  # a pull request in every app that uses the package (internal-ci/config/consumers.json). The GITHUB_TOKEN of this workflow (packages: read)
+  # may read this package, which npm needs to rewrite package-lock.json of the app.
   bump-consumers:
     needs: [publish]
     permissions:
@@ -83,4 +83,3 @@ jobs:
       app-id: ${{ vars.RELEASE_APP_ID }}
     secrets:
       app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-      package-token: ${{ secrets.GITHUB_TOKEN }}

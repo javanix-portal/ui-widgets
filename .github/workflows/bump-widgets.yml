@@ -1,0 +1,28 @@
+name: bump-widgets
+
+# Actions > bump-widgets > Run workflow: opens the update pull requests of a released version of the widgets in every app by hand (a release
+# that was not offered, a failed run, an app added to internal-ci/config/consumers.json later). The same job as at the end of publish.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: the released version X.Y.Z (without v)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  bump-consumers:
+    permissions:
+      contents: read
+      packages: read
+    uses: javanix-portal/internal-ci/.github/workflows/bump-consumers.yml@v1
+    with:
+      component: widgets
+      version: ${{ inputs.version }}
+      app-id: ${{ vars.RELEASE_APP_ID }}
+    secrets:
+      app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
