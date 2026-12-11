@@ -45,6 +45,8 @@ export interface Labels {
   unavailable: string
   /** Appended (for assistive tech) to the name of a link that opens a new tab. */
   opensInNewTab: string
+  /** Value of a link row that opens a page (Privacy Policy, Terms of Use). */
+  openLink: string
   /** Link text and row label for the privacy policy. */
   privacyPolicy: string
   /** Link text and row label for the terms of use. */
@@ -87,6 +89,7 @@ export const defaultLabels: Labels = {
   loading: 'Loading…',
   unavailable: 'Unavailable',
   opensInNewTab: 'opens in a new tab',
+  openLink: 'Open',
   privacyPolicy: 'Privacy Policy',
   termsOfUse: 'Terms of Use',
   legalLinks: 'Legal',
@@ -127,6 +130,7 @@ export const labelsByLocale: Record<LabelLocale, Labels> = {
     loading: 'Загрузка…',
     unavailable: 'Недоступно',
     opensInNewTab: 'открывается в новой вкладке',
+    openLink: 'Открыть',
     privacyPolicy: 'Политика конфиденциальности',
     termsOfUse: 'Условия использования',
     legalLinks: 'Правовая информация',
@@ -163,6 +167,7 @@ export const labelsByLocale: Record<LabelLocale, Labels> = {
     loading: 'Завантаження…',
     unavailable: 'Недоступно',
     opensInNewTab: 'відкривається в новій вкладці',
+    openLink: 'Відкрити',
     privacyPolicy: 'Політика конфіденційності',
     termsOfUse: 'Умови користування',
     legalLinks: 'Правова інформація',

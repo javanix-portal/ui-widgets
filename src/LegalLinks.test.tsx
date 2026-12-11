@@ -18,6 +18,10 @@ describe('LegalLinks and About rows', () => {
     rerender(<AboutGroup version="1.0.0" privacyHref="/privacy" termsHref="/terms" />)
     expect(screen.getByRole('link', { name: /Privacy Policy/ }).getAttribute('href')).toBe('/privacy')
     expect(screen.getByRole('link', { name: /Terms of Use/ }).getAttribute('href')).toBe('/terms')
+    // the same look as the Source code row: accent value, opens in a new tab
+    const row = screen.getByRole('link', { name: /Privacy Policy/ })
+    expect(row.getAttribute('target')).toBe('_blank')
+    expect(row.textContent).toContain('Open')
   })
 })
 

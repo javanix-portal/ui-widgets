@@ -5,6 +5,9 @@ Earlier releases: `git tag -l` and the history.
 
 ## [Unreleased]
 
+- The Privacy Policy and Terms of Use rows of `AboutGroup` look like the Source code row (accent "Open" value, open in a new tab); new label `openLink`.
+- Fixed the missing hairline between two action rows in a `SettingsGroup` (Export my data / Delete account): the `.pw-saction` border reset overrode the group's divider.
+
 ## [0.3.10] (2026-12-11)
 
 - Added `LegalLinks` and `PortalLegalLinks` (Privacy Policy and Terms of Use links; the second reads them from `apps.json` given only `appsUrl`); `AboutGroup` takes `appsUrl` (or `privacyHref` and `termsHref`) and adds the two rows. New labels `privacyPolicy`, `termsOfUse`, `legalLinks`.

@@ -62,8 +62,12 @@ export function AboutGroup({
         <SettingsRow label={l.aboutSource} value={sourceText} href={sourceUrl} external hint={l.opensInNewTab} />
       )}
       {appsUrl !== undefined && <PortalLegalRows appsUrl={appsUrl} labels={labels} />}
-      {privacyHref !== undefined && <SettingsRow label={l.privacyPolicy} value="" href={privacyHref} />}
-      {termsHref !== undefined && <SettingsRow label={l.termsOfUse} value="" href={termsHref} />}
+      {privacyHref !== undefined && (
+        <SettingsRow label={l.privacyPolicy} value={l.openLink} href={privacyHref} external hint={l.opensInNewTab} />
+      )}
+      {termsHref !== undefined && (
+        <SettingsRow label={l.termsOfUse} value={l.openLink} href={termsHref} external hint={l.opensInNewTab} />
+      )}
       {children}
     </SettingsGroup>
   )
@@ -74,8 +78,18 @@ function PortalLegalRows({ appsUrl, labels }: { appsUrl: string; labels?: Partia
   const { portal } = useApps({ url: appsUrl })
   return (
     <>
-      {portal.privacyUrl && <SettingsRow label={l.privacyPolicy} value="" href={portal.privacyUrl} />}
-      {portal.termsUrl && <SettingsRow label={l.termsOfUse} value="" href={portal.termsUrl} />}
+      {portal.privacyUrl && (
+        <SettingsRow
+          label={l.privacyPolicy}
+          value={l.openLink}
+          href={portal.privacyUrl}
+          external
+          hint={l.opensInNewTab}
+        />
+      )}
+      {portal.termsUrl && (
+        <SettingsRow label={l.termsOfUse} value={l.openLink} href={portal.termsUrl} external hint={l.opensInNewTab} />
+      )}
     </>
   )
 }

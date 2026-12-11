@@ -889,9 +889,6 @@ html[data-pw-scroll-locked] {
   border-radius: 16px;
   background: var(--pw-surface);
 }
-.pw-sgroup-body > * + * {
-  border-top: 0.5px solid var(--pw-line);
-}
 /* rows fill the group edge to edge: the ring is drawn inside */
 .pw-sgroup-body :focus-visible {
   outline-offset: -2px;
@@ -1006,4 +1003,10 @@ html[data-pw-scroll-locked] {
 .pw-legal-links a:focus-visible {
   outline: 2px solid var(--pw-accent);
   outline-offset: 2px;
+}
+
+/* The hairline between rows of a group. It must come after every row rule that resets `border` (`.pw-saction` does):
+   same specificity, so the later rule wins, and two actions in a row (Export, Delete) keep their divider. */
+.pw-sgroup-body > * + * {
+  border-top: 0.5px solid var(--pw-line);
 }
