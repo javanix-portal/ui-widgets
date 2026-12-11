@@ -3,6 +3,8 @@
 The version of a release is its git tag (`vX.Y.Z`, see Publish in the README); `package.json` keeps the placeholder `0.0.0`.
 Earlier releases: `git tag -l` and the history.
 
+## [Unreleased]
+
 ## [0.3.6]
 
 ### Changed
