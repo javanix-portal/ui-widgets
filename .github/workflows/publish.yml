@@ -22,7 +22,11 @@ jobs:
   publish:
     needs: [guard]
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
     steps:
+      - id: v
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
@@ -64,3 +68,19 @@ jobs:
     uses: javanix-portal/internal-ci/.github/workflows/github-release.yml@v1
     with:
       tag: ${{ github.ref_name }}
+
+  # a pull request in every app that uses the package (internal-ci/config/consumers.json). The GITHUB_TOKEN of this workflow may read this
+  # package, which npm needs to rewrite package-lock.json of the app.
+  bump-consumers:
+    needs: [publish]
+    permissions:
+      contents: read
+      packages: read
+    uses: javanix-portal/internal-ci/.github/workflows/bump-consumers.yml@v1
+    with:
+      component: widgets
+      version: ${{ needs.publish.outputs.version }}
+      app-id: ${{ vars.RELEASE_APP_ID }}
+    secrets:
+      app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+      package-token: ${{ secrets.GITHUB_TOKEN }}
