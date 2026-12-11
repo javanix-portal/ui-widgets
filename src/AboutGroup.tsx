@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { SettingsGroup } from './SettingsGroup'
 import { SettingsRow } from './SettingsRow'
+import { useApps } from './apps'
 import { resolveLabels, type Labels } from './labels'
 
 export interface AboutGroupProps {
@@ -18,6 +19,12 @@ export interface AboutGroupProps {
   sourceUrl?: string
   /** Text of the link; defaults to "GitHub". */
   sourceText?: string
+  /** Where the portal's public `apps.json` lives: adds the Privacy Policy and Terms of Use rows from its `portal` links. */
+  appsUrl?: string
+  /** Address of the privacy policy page; shows the row (instead of reading it from `apps.json`). */
+  privacyHref?: string
+  /** Address of the terms of use page; shows the row (instead of reading it from `apps.json`). */
+  termsHref?: string
   /** Anything extra at the end of the group (a notice). */
   children?: ReactNode
   /** Heading; defaults to the `aboutTitle` label. */
@@ -35,6 +42,9 @@ export function AboutGroup({
   licence,
   sourceUrl,
   sourceText = 'GitHub',
+  appsUrl,
+  privacyHref,
+  termsHref,
   children,
   title,
   labels,
@@ -51,7 +61,21 @@ export function AboutGroup({
       {sourceUrl !== undefined && (
         <SettingsRow label={l.aboutSource} value={sourceText} href={sourceUrl} external hint={l.opensInNewTab} />
       )}
+      {appsUrl !== undefined && <PortalLegalRows appsUrl={appsUrl} labels={labels} />}
+      {privacyHref !== undefined && <SettingsRow label={l.privacyPolicy} value="" href={privacyHref} />}
+      {termsHref !== undefined && <SettingsRow label={l.termsOfUse} value="" href={termsHref} />}
       {children}
     </SettingsGroup>
+  )
+}
+
+function PortalLegalRows({ appsUrl, labels }: { appsUrl: string; labels?: Partial<Labels> }) {
+  const l = resolveLabels(labels)
+  const { portal } = useApps({ url: appsUrl })
+  return (
+    <>
+      {portal.privacyUrl && <SettingsRow label={l.privacyPolicy} value="" href={portal.privacyUrl} />}
+      {portal.termsUrl && <SettingsRow label={l.termsOfUse} value="" href={portal.termsUrl} />}
+    </>
   )
 }

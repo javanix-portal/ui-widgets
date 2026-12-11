@@ -1,6 +1,7 @@
+import { renderHook, waitFor } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import example from '../docs/apps.example.json?raw'
-import { parseApps } from './apps'
+import { parseApps, parsePortalLinks, useApps } from './apps'
 
 describe('parseApps', () => {
   it('reads the documented example without dropping anything', () => {
@@ -61,5 +62,46 @@ describe('parseApps', () => {
     expect(apps).toEqual([
       { id: 'a', name: 'A', url: 'https://auth.example.com/app/', icon: 'https://auth.example.com/static/icons/a.png' },
     ])
+  })
+})
+
+describe('portal links', () => {
+  it('reads the three links and resolves relative ones against the base', () => {
+    const doc = {
+      version: 1,
+      apps: [],
+      portal: {
+        privacyUrl: '/privacy',
+        termsUrl: 'https://p.example/terms',
+      },
+    }
+    expect(parsePortalLinks(doc, 'https://p.example/apps.json')).toEqual({
+      privacyUrl: 'https://p.example/privacy',
+      termsUrl: 'https://p.example/terms',
+    })
+  })
+
+  it('drops non-http(s) values one by one and tolerates a missing or odd object', () => {
+    expect(
+      parsePortalLinks({ portal: { privacyUrl: 'javascript:alert(1)', termsUrl: 'https://p.example/terms' } }),
+    ).toEqual({
+      termsUrl: 'https://p.example/terms',
+    })
+    expect(parsePortalLinks({ apps: [] })).toEqual({})
+    expect(parsePortalLinks({ portal: 'x' })).toEqual({})
+    expect(parsePortalLinks(null)).toEqual({})
+  })
+
+  it('useApps returns the links from the network and from the cache', async () => {
+    const doc = { version: 1, apps: [], portal: { privacyUrl: 'https://p.example/privacy' } }
+    const fetchImpl = (() => Promise.resolve({ ok: true, json: () => Promise.resolve(doc) })) as unknown as typeof fetch
+    const key = 'test:portal-links'
+    const first = renderHook(() => useApps({ url: 'https://p.example/apps.json', cacheKey: key, fetchImpl }))
+    await waitFor(() => expect(first.result.current.portal.privacyUrl).toBe('https://p.example/privacy'))
+    first.unmount()
+    const offline = (() => Promise.reject(new Error('offline'))) as unknown as typeof fetch
+    const second = renderHook(() => useApps({ url: 'https://p.example/apps.json', cacheKey: key, fetchImpl: offline }))
+    expect(second.result.current.portal.privacyUrl).toBe('https://p.example/privacy')
+    expect(second.result.current.source).toBe('cache')
   })
 })

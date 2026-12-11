@@ -9,6 +9,11 @@ Open items for the package, most important first. Nothing here is decided unless
 - [ ] Which apps show the switcher in which auth mode (the apps have `standalone` and a planned `sso` mode); the profile menu's sign out must call each app's own sign-out.
 - [ ] Standalone vs embedded look: `hideChrome` exists for a lean mode, but nothing decides when an installed PWA should use it.
 
+## Legal
+
+- [ ] If analytics, ads or any third-party script is ever added: a consent component here (one consent cookie on the parent domain, mirrored to the IdP profile for signed-in users, categories off by default, reject as easy as accept, withdrawal on the Privacy page). Not needed while only strictly necessary storage is used.
+- [ ] The About link rows show no value text; check the look in both apps.
+
 ## Design and a11y
 
 - [ ] Visual design review in both apps (rwx orange accent, skill blue accent): spacing, header height, icon set (inline SVG placeholders), the letter tile for apps without an icon.

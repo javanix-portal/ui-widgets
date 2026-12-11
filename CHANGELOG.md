@@ -5,6 +5,9 @@ Earlier releases: `git tag -l` and the history.
 
 ## [Unreleased]
 
+- Added `LegalLinks` and `PortalLegalLinks` (Privacy Policy and Terms of Use links; the second reads them from `apps.json` given only `appsUrl`); `AboutGroup` takes `appsUrl` (or `privacyHref` and `termsHref`) and adds the two rows. New labels `privacyPolicy`, `termsOfUse`, `legalLinks`.
+- `apps.json` may carry a `portal` object (`privacyUrl`, `termsUrl`); `useApps` returns it as `portal` (also from the cache) and `parsePortalLinks` is exported. Contract in `docs/apps-json.md`.
+
 ## [0.3.9] (2026-12-11)
 
 - No changes were recorded for this release.

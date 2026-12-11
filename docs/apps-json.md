@@ -34,6 +34,13 @@ The same example lives in `docs/apps.example.json` (a test reads it), the schema
 | `apps[].url`         | yes      | `http:` or `https:` only. A relative value resolves against the URL `apps.json` was fetched from. |
 | `apps[].icon`        | no       | `http:`/`https:` URL of a square icon (shown at 32 px). A letter tile replaces a missing icon.    |
 | `apps[].description` | no       | One short line under the name.                                                                    |
+| `portal`             | no       | Object with portal-wide public links, below. Unknown keys are ignored by the reader.              |
+| `portal.privacyUrl`  | no       | The privacy policy page (shown on sign-in screens and in About).                                  |
+| `portal.termsUrl`    | no       | The terms of use page.                                                                            |
+
+## Why the portal object is here
+
+Per-environment public values (the legal pages) live in this one static file instead of in each app's configuration: change them once on the portal and every app and the app switcher follow, with no per-app config, validation or release. `useApps` returns them as `portal`; the reader cache keeps them for offline.
 
 ## How the reader treats the document
 

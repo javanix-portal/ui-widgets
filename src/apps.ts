@@ -11,6 +11,14 @@ export interface AppEntry {
   description?: string
 }
 
+/** Portal-wide public links from the optional `portal` object of `apps.json`; each is an absolute http(s) URL. */
+export interface PortalLinks {
+  /** The portal's privacy policy page. */
+  privacyUrl?: string
+  /** The portal's terms of use page. */
+  termsUrl?: string
+}
+
 const DEFAULT_CACHE_KEY = 'widgets:apps:v1'
 
 function toHttpUrl(value: unknown, base: string | undefined): string | undefined {
@@ -53,19 +61,39 @@ export function parseApps(input: unknown, base?: string): AppEntry[] | null {
   return apps
 }
 
+/**
+ * Reads the optional `portal` object of an `apps.json` document. Never null: a missing or malformed object is `{}`, and
+ * a link that is not an absolute-resolvable http(s) URL is dropped on its own. Relative values resolve against `base`.
+ */
+export function parsePortalLinks(input: unknown, base?: string): PortalLinks {
+  if (typeof input !== 'object' || input === null) return {}
+  const raw = (input as { portal?: unknown }).portal
+  if (typeof raw !== 'object' || raw === null) return {}
+  const p = raw as Record<string, unknown>
+  const links: PortalLinks = {}
+  const privacyUrl = toHttpUrl(p.privacyUrl, base)
+  if (privacyUrl) links.privacyUrl = privacyUrl
+  const termsUrl = toHttpUrl(p.termsUrl, base)
+  if (termsUrl) links.termsUrl = termsUrl
+  return links
+}
+
 // Browsers can throw on any storage access (private mode, blocked site data): every access is guarded.
-function readCache(key: string): AppEntry[] | null {
+function readCache(key: string): { apps: AppEntry[]; portal: PortalLinks } | null {
   try {
     const raw = localStorage.getItem(key)
-    return raw === null ? null : parseApps(JSON.parse(raw) as unknown)
+    if (raw === null) return null
+    const doc = JSON.parse(raw) as unknown
+    const apps = parseApps(doc)
+    return apps === null ? null : { apps, portal: parsePortalLinks(doc) }
   } catch {
     return null
   }
 }
 
-function writeCache(key: string, apps: readonly AppEntry[]) {
+function writeCache(key: string, apps: readonly AppEntry[], portal: PortalLinks) {
   try {
-    localStorage.setItem(key, JSON.stringify({ version: 1, apps }))
+    localStorage.setItem(key, JSON.stringify({ version: 1, apps, portal }))
   } catch {
     // no cache: the list is simply fetched again next time
   }
@@ -87,13 +115,14 @@ export interface UseAppsOptions {
 /**
  * Stale-while-revalidate list of apps: the cached list (else the fallback) is returned immediately, `apps.json` is
  * fetched on mount, and a good response replaces the list and the cache. A failed or invalid response changes nothing.
+ * `portal` carries the document's portal-wide links (privacy, terms); `{}` until a document with them was read.
  */
 export function useApps({ url, fallback, cacheKey = DEFAULT_CACHE_KEY, fetchImpl }: UseAppsOptions) {
-  const [state, setState] = useState<{ apps: AppEntry[]; source: AppsSource }>(() => {
+  const [state, setState] = useState<{ apps: AppEntry[]; portal: PortalLinks; source: AppsSource }>(() => {
     const cached = readCache(cacheKey)
-    if (cached) return { apps: cached, source: 'cache' }
-    if (fallback) return { apps: [...fallback], source: 'fallback' }
-    return { apps: [], source: 'none' }
+    if (cached) return { apps: cached.apps, portal: cached.portal, source: 'cache' }
+    if (fallback) return { apps: [...fallback], portal: {}, source: 'fallback' }
+    return { apps: [], portal: {}, source: 'none' }
   })
 
   useEffect(() => {
@@ -108,10 +137,12 @@ export function useApps({ url, fallback, cacheKey = DEFAULT_CACHE_KEY, fetchImpl
         })
         if (!response.ok) return
         const base = new URL(url, window.location.href).href
-        const apps = parseApps(await response.json(), base)
+        const doc: unknown = await response.json()
+        const apps = parseApps(doc, base)
         if (apps === null || controller.signal.aborted) return
-        writeCache(cacheKey, apps)
-        setState({ apps, source: 'network' })
+        const portal = parsePortalLinks(doc, base)
+        writeCache(cacheKey, apps, portal)
+        setState({ apps, portal, source: 'network' })
       } catch {
         // offline, CORS, bad JSON, aborted: keep what is shown
       }

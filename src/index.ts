@@ -19,7 +19,16 @@ export { SignOutRow, type SignOutRowProps } from './SignOutRow'
 export { SettingsPanel, type SettingsPanelProps } from './SettingsPanel'
 export { SideNav, type NavItem, type SideNavProps } from './SideNav'
 export { useSidebarCollapsed, type UseSidebarCollapsedOptions } from './useSidebarCollapsed'
-export { isCurrentApp, parseApps, useApps, type AppEntry, type AppsSource, type UseAppsOptions } from './apps'
+export {
+  isCurrentApp,
+  parseApps,
+  parsePortalLinks,
+  useApps,
+  type AppEntry,
+  type AppsSource,
+  type PortalLinks,
+  type UseAppsOptions,
+} from './apps'
 export { defaultLabels, labelsByLocale, resolveLabels, type LabelLocale, type Labels } from './labels'
 export { Avatar, initials, type AvatarProps } from './Avatar'
 export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog'
@@ -30,3 +39,4 @@ export { CSRF_COOKIE, CSRF_HEADER, createCsrfMiddleware, readCookie, type CsrfMi
 export { SessionEndedNotice, type SessionEndedNoticeProps } from './SessionEndedNotice'
 export { SignInLink, type SignInLinkProps } from './SignInLink'
 export { SIGN_IN_PATH, markSessionEnded, resetSessionEnded, safeRedirect, useSessionEnded } from './session'
+export { LegalLinks, PortalLegalLinks, type LegalLinksProps, type PortalLegalLinksProps } from './LegalLinks'

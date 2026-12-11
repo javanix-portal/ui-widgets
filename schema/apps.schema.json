@@ -7,11 +7,30 @@
   "required": ["version", "apps"],
   "additionalProperties": false,
   "properties": {
-    "version": { "const": 1 },
+    "version": {
+      "const": 1
+    },
+    "portal": {
+      "type": "object",
+      "description": "Optional portal-wide public links; each is an http(s) URL (a relative value resolves against the URL apps.json was fetched from).",
+      "additionalProperties": false,
+      "properties": {
+        "privacyUrl": {
+          "type": "string",
+          "description": "The portal's privacy policy page."
+        },
+        "termsUrl": {
+          "type": "string",
+          "description": "The portal's terms of use page."
+        }
+      }
+    },
     "apps": {
       "type": "array",
       "description": "Display order. ids must be unique (the first of a repeated id wins).",
-      "items": { "$ref": "#/$defs/app" }
+      "items": {
+        "$ref": "#/$defs/app"
+      }
     }
   },
   "$defs": {
@@ -25,7 +44,11 @@
           "minLength": 1,
           "description": "Stable identifier; matched by the `currentId` prop of the switcher."
         },
-        "name": { "type": "string", "minLength": 1, "description": "Shown in the switcher." },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Shown in the switcher."
+        },
         "url": {
           "type": "string",
           "description": "http(s) URL of the app; relative values resolve against the URL apps.json was fetched from."
@@ -34,7 +57,10 @@
           "type": "string",
           "description": "http(s) URL of a square icon; relative values resolve like `url`. A letter tile is shown when absent."
         },
-        "description": { "type": "string", "description": "One short line under the name." }
+        "description": {
+          "type": "string",
+          "description": "One short line under the name."
+        }
       }
     }
   }

@@ -45,6 +45,12 @@ export interface Labels {
   unavailable: string
   /** Appended (for assistive tech) to the name of a link that opens a new tab. */
   opensInNewTab: string
+  /** Link text and row label for the privacy policy. */
+  privacyPolicy: string
+  /** Link text and row label for the terms of use. */
+  termsOfUse: string
+  /** Name of the footer landmark that holds the legal links. */
+  legalLinks: string
 }
 
 export type LabelLocale = 'en' | 'ru' | 'uk'
@@ -81,6 +87,9 @@ export const defaultLabels: Labels = {
   loading: 'Loading…',
   unavailable: 'Unavailable',
   opensInNewTab: 'opens in a new tab',
+  privacyPolicy: 'Privacy Policy',
+  termsOfUse: 'Terms of Use',
+  legalLinks: 'Legal',
 }
 
 /** Ready-made catalogues for the locales the sibling apps ship (same wording as their own settings screens). */
@@ -118,6 +127,9 @@ export const labelsByLocale: Record<LabelLocale, Labels> = {
     loading: 'Загрузка…',
     unavailable: 'Недоступно',
     opensInNewTab: 'открывается в новой вкладке',
+    privacyPolicy: 'Политика конфиденциальности',
+    termsOfUse: 'Условия использования',
+    legalLinks: 'Правовая информация',
   },
   uk: {
     skipToContent: 'Перейти до вмісту',
@@ -151,6 +163,9 @@ export const labelsByLocale: Record<LabelLocale, Labels> = {
     loading: 'Завантаження…',
     unavailable: 'Недоступно',
     opensInNewTab: 'відкривається в новій вкладці',
+    privacyPolicy: 'Політика конфіденційності',
+    termsOfUse: 'Умови користування',
+    legalLinks: 'Правова інформація',
   },
 }
 

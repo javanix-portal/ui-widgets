@@ -14,5 +14,9 @@
       "url": "https://skill.example.com/",
       "description": "Personal development tree"
     }
-  ]
+  ],
+  "portal": {
+    "privacyUrl": "https://portal.example.com/privacy",
+    "termsUrl": "https://portal.example.com/terms"
+  }
 }
