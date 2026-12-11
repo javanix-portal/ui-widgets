@@ -5,6 +5,10 @@ Earlier releases: `git tag -l` and the history.
 
 ## [Unreleased]
 
+## [0.3.9] (2026-12-11)
+
+- No changes were recorded for this release.
+
 ## [0.3.8] (2026-12-11)
 
 - No changes were recorded for this release.
