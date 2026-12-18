@@ -31,6 +31,17 @@ npm install @javanix-portal/widgets
 
 React 19 and `react-dom` are peer dependencies (`Dialog` renders into `body` with a portal). When the package moves to a private registry only the registry URL in that `.npmrc` changes.
 
+A classic read:packages token may be supplied through NODE_AUTH_TOKEN; .npmrc reads the environment and contains no token.
+On macOS, one optional storage method is Keychain:
+
+```bash
+security add-generic-password -a "$USER" -s npm-github-read -w
+export NODE_AUTH_TOKEN=$(security find-generic-password -a "$USER" -s npm-github-read -w 2>/dev/null)
+```
+
+For app Docker builds, pass --secret id=npm_token,env=NODE_AUTH_TOKEN. In Actions, grant the consuming repository
+read access in the package's Manage Actions access settings, then use its GITHUB_TOKEN.
+
 ## Use
 
 ```tsx
@@ -165,7 +176,10 @@ npm run format:check   # Prettier (no semicolons, single quotes, 120 columns)
 
 ## Publish
 
-The git tag is the only source of the version; `version` in `package.json` is the placeholder `0.0.0` and is never edited by hand. Push a tag `vX.Y.Z` (for example `v0.2.0`): `.github/workflows/publish.yml` checks the tag is semver, stamps it into `package.json`, lints, typechecks, tests, builds and runs `npm publish` to GitHub Packages. A tag with a hyphen (`v0.2.0-rc.1`) is a prerelease and is published under the `next` dist-tag, so `npm install` does not pick it up by default. The workflow refuses to run while the package scope is not the lowercase repository owner. Nothing is published from this repository by hand. Add the release's entry to `CHANGELOG.md` before tagging.
+Use the [Release button](https://github.com/javanix-portal/internal-ci/blob/main/docs/release.md); metadata is in .github/release.json.
+package.json keeps a local placeholder version; publish.yml stamps the release tag, validates/builds the package and
+publishes to GitHub Packages. Prereleases use the next dist-tag. Do not edit the placeholder or publish/tag by hand.
+
 
 ## License
 
