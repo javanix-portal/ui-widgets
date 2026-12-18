@@ -10,11 +10,11 @@ These requests are recorded in RWX's shell design; the package owns the missing 
 
 - [ ] Expose contained-main scrolling and a `mainRef` from `AppShell`; its current props only support page scrolling.
 - [ ] Pass `defaultExpandedIds` (or an agreed expand-all option) from `AppShell` to `SideNav`.
-  The navigation component has the option, but the shell does not expose it.
+      The navigation component has the option, but the shell does not expose it.
 - [ ] Scope `.pw :focus-visible` to widget chrome and place package CSS in an agreed cascade layer.
-  The current global shell-descendant rule can override focus styles in application content.
+      The current global shell-descendant rule can override focus styles in application content.
 - [ ] Complete main-content right/bottom safe-area handling and check landscape layout. Header/sidebar insets already exist;
-  verify their interaction rather than adding them again.
+      verify their interaction rather than adding them again.
 - [ ] Make skip-to-main move focus without changing the URL. The current `href="#…"` conflicts with hash-router state.
 - [ ] Preserve the mounted content tree when `hideChrome` toggles; the current alternate return tree remounts it.
 - [ ] Export the existing `useWide` hook through `src/index.ts` if retaining the requested public responsive API.
@@ -26,7 +26,7 @@ changing that stability promise needs a separate API decision.
 
 - [ ] Review spacing, header/nav alignment, accent colours and fallback app icons in the current consuming apps.
 - [ ] Check disclosure/profile/drawer focus and return, sidebar rail/group flyouts and duplicate tooltip announcements
-  with VoiceOver, TalkBack and NVDA. Verify drawer Tab containment in addition to the existing `inert`/Escape behaviour.
+      with VoiceOver, TalkBack and NVDA. Verify drawer Tab containment in addition to the existing `inert`/Escape behaviour.
 - [ ] Exercise Safari/WebKit popover focus/close behaviour on a real device.
 - [ ] Check light/dark contrast, RTL and supported-locale overflow. Have the owner review package ru/uk wording.
 

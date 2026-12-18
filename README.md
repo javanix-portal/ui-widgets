@@ -180,7 +180,6 @@ Use the [Release button](https://github.com/javanix-portal/internal-ci/blob/main
 package.json keeps a local placeholder version; publish.yml stamps the release tag, validates/builds the package and
 publishes to GitHub Packages. Prereleases use the next dist-tag. Do not edit the placeholder or publish/tag by hand.
 
-
 ## License
 
 GNU Lesser General Public License v3.0 or later (LGPL-3.0-or-later), see `LICENSE`; `COPYING` is the GNU GPL v3 text that the LGPL refers to.
