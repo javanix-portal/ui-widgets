@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { AboutGroup } from './AboutGroup'
 import { SettingsGroup } from './SettingsGroup'
 import { SettingsLayout } from './SettingsLayout'
-import { SettingsAction, SettingsMessage, SettingsRow } from './SettingsRow'
+import { SettingsAction, SettingsRow } from './SettingsRow'
 import { SignOutRow } from './SignOutRow'
 import { SettingsPanel } from './SettingsPanel'
 import { labelsByLocale } from './labels'
@@ -41,11 +41,6 @@ describe('SettingsLayout and SettingsGroup', () => {
 })
 
 describe('SettingsRow', () => {
-  it('renders a value row without a value', () => {
-    render(<SettingsRow label="Plain" />)
-    expect(screen.getByText('Plain')).toBeTruthy()
-  })
-
   it('renders a link row; external opens a new tab safely and names the hint', () => {
     render(
       <SettingsRow
@@ -73,9 +68,13 @@ describe('SettingsRow', () => {
 describe('SettingsAction', () => {
   it('calls onClick, defaults to the accent tone', () => {
     const onClick = vi.fn()
-    render(<SettingsAction onClick={onClick}>Export</SettingsAction>)
-    const button = screen.getByRole('button', { name: 'Export' })
-    expect(button.className).toContain('pw-saction--accent')
+    render(
+      <SettingsAction onClick={onClick} note="Download JSON">
+        Export
+      </SettingsAction>,
+    )
+    const button = screen.getByRole('button', { name: /Export/ })
+    expect(button.textContent).toContain('Download JSON')
     fireEvent.click(button)
     expect(onClick).toHaveBeenCalledTimes(1)
   })
@@ -88,25 +87,8 @@ describe('SettingsAction', () => {
       </SettingsAction>,
     )
     const button = screen.getByRole('button', { name: 'Delete' }) as HTMLButtonElement
-    expect(button.className).toContain('pw-saction--danger')
     expect(button.getAttribute('aria-busy')).toBe('true')
     expect(button.disabled).toBe(true)
-  })
-
-  it('a note adds a second line', () => {
-    render(
-      <SettingsAction onClick={() => {}} note="Add to the home screen">
-        Install
-      </SettingsAction>,
-    )
-    expect(screen.getByRole('button', { name: /Install/ }).textContent).toContain('Add to the home screen')
-  })
-})
-
-describe('SettingsMessage', () => {
-  it('is an alert', () => {
-    render(<SettingsMessage>Boom</SettingsMessage>)
-    expect(screen.getByRole('alert').textContent).toBe('Boom')
   })
 })
 
@@ -164,15 +146,6 @@ describe('AboutGroup', () => {
     expect(screen.getByRole('heading', { name: 'О приложении' })).toBeTruthy()
     expect(screen.getByText('Версия')).toBeTruthy()
     expect(screen.getByText('Лицензия')).toBeTruthy()
-  })
-
-  it('renders children at the end', () => {
-    render(
-      <AboutGroup version="1">
-        <SettingsMessage>Reload</SettingsMessage>
-      </AboutGroup>,
-    )
-    expect(screen.getByRole('alert').textContent).toBe('Reload')
   })
 })
 

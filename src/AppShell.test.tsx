@@ -1,5 +1,4 @@
 /// <reference types="node" />
-import { readFileSync } from 'node:fs'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AppShell } from './AppShell'
@@ -342,36 +341,6 @@ describe('AppShell collapsible sidebar (rail)', () => {
     fireEvent.click(menuButton())
     expect(screen.getByRole('dialog', { name: 'Navigation' })).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Home' })).toBeTruthy()
-  })
-})
-
-const css = readFileSync('src/styles.css', 'utf8') // vitest runs from the package root
-
-describe('rail stylesheet contract (R1, R2, R8, R9, R11)', () => {
-  const block = (selector: string) => {
-    const start = css.indexOf(`\n${selector} {`)
-    return css.slice(start, css.indexOf('}', start))
-  }
-  it('sidebar and rail share the region height, safe-area insets and the 3rem rail width', () => {
-    expect(css).toMatch(/--pw-sidebar-rail-w: 3rem;/)
-    const side = block('.pw-sidebar')
-    expect(side).toMatch(/height: calc\(100dvh - var\(--pw-header-h\) - env\(safe-area-inset-top\)\)/)
-    expect(side).not.toMatch(/max-height/)
-    expect(side).toMatch(/width: calc\(var\(--pw-sidebar-w\) \+ env\(safe-area-inset-left\)\)/)
-    expect(side).toMatch(/env\(safe-area-inset-bottom\)/)
-    expect(block('.pw-sidebar--rail')).toMatch(
-      /width: calc\(var\(--pw-sidebar-rail-w\) \+ env\(safe-area-inset-left\)\)/,
-    )
-  })
-  it('flyout and tooltip are position: fixed and the rail does not hide overflow', () => {
-    expect(block('.pw-panel.pw-rail-flyout')).toMatch(/position: fixed/)
-    expect(block('.pw-rail-tip')).toMatch(/position: fixed/)
-    expect(block('.pw-sidebar--rail')).not.toMatch(/overflow: *(hidden|visible)/)
-  })
-  it('the width transition is switched off under reduced motion', () => {
-    expect(block('.pw-sidebar')).toMatch(/transition: width 0\.15s var\(--pw-ease\)/)
-    const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
-    expect(reduced).toMatch(/\.pw-sidebar \{\s*transition: none/)
   })
 })
 

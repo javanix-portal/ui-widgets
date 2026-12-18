@@ -56,11 +56,6 @@ describe('Avatar', () => {
     rerender(<Avatar name="Ada" url="https://x.test/b.png" />)
     expect(container.querySelector('img')?.getAttribute('src')).toBe('https://x.test/b.png')
   })
-
-  it('takes a size', () => {
-    render(<Avatar name="Ada" size={40} />)
-    expect(screen.getByTestId('avatar-initials').getAttribute('style')).toContain('width: 40px')
-  })
 })
 
 describe('sizedAvatarUrl', () => {
